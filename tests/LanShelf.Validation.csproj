@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);build/**</DefaultItemExcludes>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../apps/windows/LocalShelf.cs" Link="LocalShelf.cs" />
+    <Compile Include="../apps/windows/ValidationPeer.cs" Link="ValidationPeer.cs" />
+    <Compile Include="../apps/windows/LanDiscovery.cs" Link="LanDiscovery.cs" />
+    <Compile Include="../apps/windows/DeviceIdentity.cs" Link="DeviceIdentity.cs" />
+    <Compile Include="../apps/windows/PeerTrust.cs" Link="PeerTrust.cs" />
+    <Compile Include="../apps/windows/PairingInvite.cs" Link="PairingInvite.cs" />
+    <Compile Include="../apps/windows/PairingQr.cs" Link="PairingQr.cs" />
+    <Compile Include="../apps/windows/ShelfRecord.cs" Link="ShelfRecord.cs" />
+    <Compile Include="../apps/windows/ShelfSettings.cs" Link="ShelfSettings.cs" />
+    <Compile Include="../apps/windows/ShelfDatabase.cs" Link="ShelfDatabase.cs" />
+    <Compile Include="../apps/windows/CacheLocation.cs" Link="CacheLocation.cs" />
+    <Compile Include="../apps/windows/SharedShelf.cs" Link="SharedShelf.cs" />
+    <Compile Include="../apps/windows/DesktopLayout.cs" Link="DesktopLayout.cs" />
+    <Compile Include="../apps/windows/DesktopPreferences.cs" Link="DesktopPreferences.cs" />
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+  </ItemGroup>
+</Project>

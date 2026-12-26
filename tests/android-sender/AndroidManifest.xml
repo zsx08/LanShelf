@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lanshelf.sender"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+    <application android:label="LanShelf 测试样本" android:allowBackup="false"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name=".ShareFixture" android:exported="true" />
+        <provider android:name=".FixtureProvider" android:authorities="org.lanshelf.sender.samples"
+            android:exported="false" android:grantUriPermissions="true" />
+    </application>
+</manifest>

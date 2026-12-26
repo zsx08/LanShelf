@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LanShelf 文件拖放校验</title>
+<style>
+  body { font: 1rem system-ui; max-width: 56rem; margin: 5rem auto; padding: 0 1rem; }
+  #drop { display: block; width: 100%; box-sizing: border-box; padding: 4rem 1rem;
+    border: 2px dashed #536381; border-radius: 12px; text-align: center; }
+  #drop.active { border-color: #215acf; background: #ebf1ff; }
+  li { overflow-wrap: anywhere; margin: .75rem 0; }
+</style>
+<h1>浏览器文件拖放验收</h1>
+<div id="drop">把 LanShelf 中的实际文件拖到这里</div>
+<ul id="files" aria-live="polite"></ul>
+<script>
+  const drop = document.querySelector("#drop");
+  const results = document.querySelector("#files");
+  const fixtureHash = "B69E6D8D663B68AE12E1D0FEA3D5C588D5169F42DE49A67521F376DFC4D76D70";
+  drop.addEventListener("dragover", (event) => {
+    if (event.dataTransfer.types.includes("Files")) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "copy";
+      drop.classList.add("active");
+    }
+  });
+  drop.addEventListener("dragleave", () => drop.classList.remove("active"));
+  drop.addEventListener("drop", async (event) => {
+    event.preventDefault();
+    drop.classList.remove("active");
+    const files = [...event.dataTransfer.files];
+    results.replaceChildren();
+    for (const file of files) {
+      const entry = document.createElement("li");
+      results.append(entry);
+      let sha256;
+      try {
+        const hash = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+        sha256 = Array.from(new Uint8Array(hash),
+          (octet) => octet.toString(16).padStart(2, "0")).join("").toUpperCase();
+      } catch (error) {
+        entry.textContent = `${file.name} · 读取失败 · ${error.message}`;
+        continue;
+      }
+      entry.textContent = `${file.name} · ${file.size} 字节 · SHA-256 ${sha256}`;
+      if (location.hostname === "127.0.0.1" &&
+          file.name === "fixture.bin" && file.size === 197031 && sha256 === fixtureHash) {
+        void reportFixture(entry, { name: file.name, size: file.size, sha256 });
+      }
+    }
+  });
+
+  async function reportFixture(entry, result) {
+    try {
+      const response = await fetch("/result", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(result)
+      });
+      if (response.ok) return;
+    } catch {
+      // The browser already read the file and calculated the hash above.
+    }
+    entry.append(" · 本机验收服务未收到记录");
+  }
+</script>
+</html>

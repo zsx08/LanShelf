@@ -1,0 +1,47 @@
+<Window x:Class="LanShelf.Windows.PeerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LanShelf 可信设备" Width="550" Height="660" MinHeight="450"
+        WindowStartupLocation="CenterOwner" Topmost="True">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="16">
+        <TextBlock Text="本机证书指纹" Margin="0,0,0,4"/>
+        <TextBox x:Name="Fingerprint" IsReadOnly="True" FontFamily="Consolas" Padding="4"
+                 AutomationProperties.Name="本机证书指纹"/>
+        <TextBlock Text="首次配对时输入从对端屏幕核对的证书指纹" Margin="0,12,0,4"/>
+        <TextBox x:Name="RemoteFingerprint" FontFamily="Consolas" Padding="4"
+                 AutomationProperties.Name="对端证书指纹"/>
+        <TextBlock Text="对端局域网 IPv4 地址" Margin="0,12,0,4"/>
+        <TextBox x:Name="RemoteIp" Padding="4" AutomationProperties.Name="对端局域网 IPv4 地址"/>
+        <TextBlock Text="局域网发现" Margin="0,12,0,4"/>
+        <ComboBox x:Name="Discovered" DisplayMemberPath="Label" SelectionChanged="UseDiscoveredAddress"
+                  AutomationProperties.Name="局域网发现的设备"/>
+        <StackPanel Orientation="Horizontal" Margin="0,12,0,8">
+            <Button x:Name="Allow" Content="允许本次配对" Click="AllowPair" Padding="8,4" Margin="0,0,8,0"/>
+            <Button x:Name="Pair" Content="发起配对" Click="PairDevice" Padding="8,4"/>
+            <Button Content="显示二维码" Click="ShowQr" Padding="8,4" Margin="8,0,0,0"/>
+            <Button Content="读取二维码图片" Click="ReadQr" Padding="8,4" Margin="8,0,0,0"/>
+        </StackPanel>
+        <TextBlock Text="可信设备" Margin="0,8,0,4"/>
+        <ComboBox x:Name="Trusted" DisplayMemberPath="Label" SelectionChanged="PickTrustedPeer"
+                  AutomationProperties.Name="可信设备"/>
+        <TextBlock x:Name="DeviceInfo" TextWrapping="Wrap" TextTrimming="None" FontSize="11"
+                   Margin="0,7,0,0" AutomationProperties.Name="可信设备详情"/>
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Content="修改本地名称" Click="RenamePeer" Padding="8,4" Margin="0,0,8,0"/>
+            <Button x:Name="PauseDevice" Content="暂停设备" Click="PausePeer" Padding="8,4" Margin="0,0,8,0"/>
+            <Button Content="重连并同步" Click="Reconnect" Padding="8,4" Margin="0,0,8,0"/>
+            <Button Content="移除信任" Click="RevokePeer" Padding="8,4"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,12,0,8">
+            <Button x:Name="Send" Content="发送所选文件" Click="SendFile" Padding="8,4" Margin="0,0,8,0"/>
+            <Button x:Name="Retry" Content="重试" Click="RetryFile" Padding="8,4" Margin="0,0,8,0" IsEnabled="False"/>
+            <Button Content="取消传输" Click="CancelTransfer" Padding="8,4" Margin="0,0,8,0"/>
+        </StackPanel>
+        <ProgressBar x:Name="Progress" Height="7" Maximum="1" Margin="0,0,0,8"/>
+        <TextBlock x:Name="LinkStatus" Margin="0,0,0,4" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Feedback" Text="首次配对需在两端核对完整指纹。" TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite"/>
+    </StackPanel>
+    </ScrollViewer>
+</Window>
